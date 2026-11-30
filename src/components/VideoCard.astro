@@ -1,0 +1,39 @@
+---
+const { src, alt, summary } = Astro.props;
+---
+
+<figure class="video-card">
+  <video controls preload="metadata" aria-label={alt}>
+    <source src={src} type="video/mp4" />
+    Your browser doesn’t support embedded video.
+  </video>
+
+  {summary && <figcaption>{summary}</figcaption>}
+</figure>
+
+<style>
+  .video-card {
+    margin: 1em 0;
+    background: white;
+    padding: var(--spacing, 8px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  .video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .2);
+  }
+
+  .video-card video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .video-card figcaption {
+    padding: 10px 4px 12px;
+    font-size: .85rem;
+    line-height: 1.4;
+  }
+</style>

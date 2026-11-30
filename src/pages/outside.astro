@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoCard from '../components/PhotoCard.astro';
+import VideoCard from '../components/VideoCard.astro';
 import '../styles/global.css';
 
 
@@ -38,7 +39,15 @@ const music = [
     {
         activity: "Concert Band",
         years: "9 years",
-        note: "From fifth grade until post-grad I performed in some sort of wind ensemble on tuba, trombone, baritone, trumpet, or flute."
+        note: "From fifth grade until post-grad I performed in some sort of wind ensemble on tuba, trombone, baritone, trumpet, or flute.",
+        video: [
+          {
+            src: "/videos/mando_alex.mp4",
+            alt: "Video of Alex playing the mandolorian",
+            summary: "A recording of me playing the mandolorian."
+          }
+
+        ]
     },
     {
         activity: "Pit Orchestra",
@@ -113,8 +122,14 @@ const learn = [
             {music.photos.map((p) => <PhotoCard {...p} />)}
           </div>
         )}
+        {music.video && (
+          <div class="photo-grid">
+            {music.video.map((clip) => <VideoCard {...clip} />)}
+          </div>
+        )}
       </article>
     ))}
+    
   </section>
      <section class="edu-list">
     <h2>Language Learning</h2>

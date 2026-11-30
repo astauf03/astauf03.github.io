@@ -3,6 +3,7 @@ const { src, alt, summary} = Astro.props;
 ---
 <figure class=" photo-card">
   <img src={src} alt={alt} loading="lazy" />
+
   <figcaption>{summary}</figcaption>
 </figure>
 
@@ -15,6 +16,7 @@ const { src, alt, summary} = Astro.props;
     box-shadow: 0 0 10px rgba(0,0,0,.1);
     transition: transform .3s ease, box-shadow .3s ease;
   }
+
   .photo-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0,0,0,.2);
