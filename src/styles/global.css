@@ -381,6 +381,10 @@ html.dark {
   color: #000;
 }
 
+.dark h1 {
+    color: #ff9776;
+}
+
 .dark .nav-links a:hover,
 .dark .nav-links a:focus {
   color: #0d0950;
@@ -391,6 +395,8 @@ html.dark {
 }
 
 .dark a {
-  color: #ff9776;
+  color: var(--section);
 }
+
+
 
